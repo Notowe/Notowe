@@ -158,6 +158,7 @@ export interface GlobeState {
   arcGradientEnabled: boolean;
   arcSegments: number;
   arcGap: number;
+  arcOpacity: number; // 新增透明度控制属性
   
   heightSync: boolean;
 }

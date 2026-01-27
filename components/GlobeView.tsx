@@ -466,7 +466,13 @@ export const GlobeView = React.memo<GlobeViewProps>(({ state }) => {
     if (!countries.features.length) return [];
     const results: any[] = [];
     const len = countries.features.length;
-    const arcColor = state.arcGradientEnabled ? [state.arcColor, state.arcColor2] : state.arcColor;
+
+    // 获取透明度
+    const currentOpacity = state.arcOpacity ?? 1.0;
+    // 预处理颜色，注入透明度
+    const arcColor = state.arcGradientEnabled 
+      ? [withOpacity(state.arcColor, currentOpacity), withOpacity(state.arcColor2, currentOpacity)] 
+      : withOpacity(state.arcColor, currentOpacity);
 
     const generateBundle = (c1: {lat:number, lng:number}, c2: {lat:number, lng:number}, config: any) => {
       const dLat = c2.lat - c1.lat;
@@ -521,7 +527,7 @@ export const GlobeView = React.memo<GlobeViewProps>(({ state }) => {
       if (c1 && c2) generateBundle(c1, c2, group);
     });
     return results;
-  }, [state.randomArcs, state.arcGroups, countries.features, state.arcColor, state.arcColor2, state.arcGradientEnabled]);
+  }, [state.randomArcs, state.arcGroups, countries.features, state.arcColor, state.arcColor2, state.arcGradientEnabled, state.arcOpacity]);
 
   return (
     <div className="w-full h-full relative cursor-move">

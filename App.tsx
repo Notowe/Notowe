@@ -39,6 +39,7 @@ const DEFAULT_STATE: GlobeState = {
     arcGradientEnabled: false,
     arcSegments: 100,
     arcGap: 0.22,
+    arcOpacity: 0.8, // 默认不透明度 0.8
     heightSync: true
 };
 

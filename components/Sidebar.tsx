@@ -397,6 +397,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
     );
   };
 
+  // 统一的 select 样式类
+  const selectClassName = "w-full p-2 bg-[#1a1a1a] border border-white/10 text-white text-xs focus:outline-none focus:border-white/30 [&>option]:bg-[#1a1a1a] [&>option]:text-white";
+
   return (
     <div className="w-80 h-full bg-gradient-to-b from-black/80 to-black/50 backdrop-blur-md text-white border-l border-white/10 flex flex-col overflow-hidden shadow-xl">
       <div className="p-4 border-b border-white/10 flex items-center justify-between text-lg font-bold tracking-wider">
@@ -404,7 +407,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
         <Fingerprint className="w-5 h-5 text-white/60" />
       </div>
 
-      <div className="flex-1 overflow-y-auto terminal-scrollbar">
+      <div className="flex-1 overflow-y-auto terminal-scrollbar text-white">
         {/* 1. Structure Grid */}
         <Section title={t('gridLab')} icon={Grid} isOpen={!!expandedSections['GRID_LAB']} onToggle={() => toggleSection('GRID_LAB')}>
             <div className="space-y-4">
@@ -511,12 +514,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
                             <select
                                 value={state.satellite?.blendMode || 'overlay'}
                                 onChange={(e) => onUpdate({ satellite: { ...state.satellite, blendMode: e.target.value as BlendMode } })}
-                                className="w-full p-2 bg-black text-white border border-white/10 text-xs focus:outline-none"
+                                className={selectClassName}
                             >
-                                <option value="source-over" className="bg-black text-white">{t('blendNormal')}</option>
-                                <option value="overlay" className="bg-black text-white">{t('blendOverlay')}</option>
-                                <option value="multiply" className="bg-black text-white">{t('blendMultiply')}</option>
-                                <option value="screen" className="bg-black text-white">{t('blendScreen')}</option>
+                                <option value="source-over">{t('blendNormal')}</option>
+                                <option value="overlay">{t('blendOverlay')}</option>
+                                <option value="multiply">{t('blendMultiply')}</option>
+                                <option value="screen">{t('blendScreen')}</option>
                             </select>
                             </>
                         )}
@@ -666,7 +669,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
                           <select
                             value={layer.fillMode}
                             onChange={(e) => handleLayerUpdate(layer.id, { fillMode: e.target.value as FillMode })}
-                            className="w-full p-2 bg-white/5 border border-white/10 text-white text-xs"
+                            className={selectClassName}
                           >
                             <option value={FillMode.COLOR}>{t('modeColor')}</option>
                             <option value={FillMode.POLYGON_GRID}>{t('modePolygon')}</option>
@@ -691,7 +694,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
                                 <Slider label={t('gridSides')} value={layer.gridSides} min={3} max={12} step={1} onChange={(v) => handleLayerUpdate(layer.id, { gridSides: v })} t={t} />
                               )}
                               <Slider label={t('gridSize')} value={layer.gridSize} min={0.01} max={10} step={0.01} onChange={(v) => handleLayerUpdate(layer.id, { gridSize: v })} t={t} />
-                              <Slider label={t('gridHeight')} value={layer.gridHeight} min={0.01} max={500} step={0.01} onChange={(v) => handleLayerUpdate(layer.id, { gridHeight: v })} t={t} />
+                              <Slider label={t('gridHeight')} value={layer.gridSize} min={0.01} max={500} step={0.01} onChange={(v) => handleLayerUpdate(layer.id, { gridHeight: v })} t={t} />
                               <Slider label={t('segments')} value={layer.gridSegments} min={1} max={20} step={1} onChange={(v) => handleLayerUpdate(layer.id, { gridSegments: v })} t={t} />
                               <Slider label={t('gap')} value={layer.gridGap} min={0.0} max={0.9} step={0.01} onChange={(v) => handleLayerUpdate(layer.id, { gridGap: v })} t={t} />
                               <Slider label={t('gridDensity')} value={layer.gridDensity} min={100} max={10000} step={100} onChange={(v) => handleLayerUpdate(layer.id, { gridDensity: v })} t={t} />
@@ -699,12 +702,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
                               <Switch label={t('gridGradient')} checked={layer.gridGradientEnabled} onChange={() => handleLayerUpdate(layer.id, { gridGradientEnabled: !layer.gridGradientEnabled })} />
                               {layer.gridGradientEnabled && (
                                 <>
-                                  <ColorPicker label={t('gridColorEnd')} value={layer.color2} onChange={(v) => handleLayerUpdate(layer.id, { gridColor2: v })} t={t} />
+                                  <ColorPicker label={t('gridColorEnd')} value={layer.color2} onChange={(v) => handleLayerUpdate(layer.id, { color2: v })} t={t} />
                                   <label className="block text-xs text-white/40 uppercase font-bold mb-1">{t('gradientAxis')}</label>
                                   <select
                                     value={layer.gridGradientAxis}
                                     onChange={(e) => handleLayerUpdate(layer.id, { gridGradientAxis: e.target.value as GradientAxis })}
-                                    className="w-full p-2 bg-white/5 border border-white/10 text-white text-xs"
+                                    className={selectClassName}
                                   >
                                     <option value="X">{t('axisX')}</option>
                                     <option value="Y">{t('axisY')}</option>
@@ -792,6 +795,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
                     <Slider label={t('arcSpeed')} value={state.arcAnimateTime} min={500} max={10000} step={100} displayValue={state.arcAnimateTime + 'ms'} onChange={(v) => onUpdate({ arcAnimateTime: v })} t={t} />
                     <Slider label={t('arcDashLen')} value={state.arcSegments} min={5} max={100} step={1} onChange={(v) => onUpdate({ arcSegments: v })} t={t} />
                     <Slider label={t('arcDashGap')} value={state.arcGap} min={0} max={1} step={0.01} onChange={(v) => onUpdate({ arcGap: v })} t={t} />
+                    <Slider label={t('opacity')} value={state.arcOpacity} min={0} max={1} step={0.01} onChange={(v) => onUpdate({ arcOpacity: v })} t={t} />
                 </div>
 
                 <div className="border-b border-white/10 pb-4">
@@ -1028,3 +1032,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onUpdate, t }) => {
                 </div>
             </div>
         </Section>
+      </div>
+    </div>
+  );
+};
